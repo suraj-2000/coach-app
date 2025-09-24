@@ -18,6 +18,9 @@
 
 <script>
 export default {
+        created() {
+          this.loadRequests();
+        },
         computed: {
             receivedRequests() {
                 const obj = this.$store.getters['requests/receivedRequests'];
@@ -26,6 +29,11 @@ export default {
             hasRequests() {
                 return this.$store.getters['requests/hasRequests'];
             }
+        },
+        methods: {
+          loadRequests() {
+            this.$store.dispatch('requests/loadRequests');
+          },
         },
 
     }

@@ -5,6 +5,12 @@
         <h3>${{ rate }}/hour</h3>
     </base-card>
     </section>
+     <section>
+        <base-card>
+        <base-badge v-for="area in areas" :key="area" :type="area" :title="area"></base-badge>
+         <p class="description">{{ description }}</p>
+    </base-card>
+    </section>
     <section>
         <base-card>
         <header>
@@ -14,12 +20,7 @@
         <router-view></router-view>
         </base-card>
     </section>
-    <section>
-        <base-card>
-        <base-badge v-for="area in areas" :key="area" :type="area" :title="area"></base-badge>
-         <p>{{ description }}</p>
-    </base-card>
-    </section>
+   
 </template>
 
 <script>
@@ -38,7 +39,7 @@ export default {
         contactLink() {
             return `/coaches/${this.id}/contact`;
         },
-          isContactPage() {
+        isContactPage() {
            return this.$route.path.endsWith('/contact');
         },
         areas() {
@@ -54,6 +55,18 @@ export default {
     },
     created() {
         this.selectedCoach=this.$store.getters['coaches/coaches'].find((coach)=>coach.id ===  this.id);
+        // if (!this.selectedCoach) {
+        //     this.$router.replace('/not-found');
+        // }
     }
 }
 </script>
+
+<style scoped>
+.description {
+  margin-top: 1rem;
+  font-size: 1.125rem;     
+  font-weight: 600;
+}
+
+</style>

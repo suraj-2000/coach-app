@@ -19,7 +19,7 @@
             :rate="coach.hourlyRate"
             ></coach-item>
         </ul>
-        <h3 v-else>No coaches found.</h3>
+        <h3 v-if="!filteredCoaches.length">No coaches found.</h3>
     </base-card>
 </template>
 
@@ -40,7 +40,10 @@ export  default {
             }
         };
     },
-  
+    created() {
+        this.loadCoaches();
+
+    },
     computed: {
         filteredCoaches() {
             // this.loadCoaches();
